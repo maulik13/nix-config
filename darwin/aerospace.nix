@@ -214,6 +214,17 @@ in
         # check-further-callbacks is set, which is how the two Chrome rules
         # reproduce yabai's title= / title!= pair.
         on-window-detected = [
+          # kitty_screensaver (fns.sh) pins its OS window title with
+          # `kitty --title kitty-screensaver`. Matched before the kitty rule
+          # below so it floats on whichever workspace is focused instead of
+          # being sent to code1.
+          {
+            "if" = {
+              app-name-regex-substring = "^kitty$";
+              window-title-regex-substring = "^kitty-screensaver$";
+            };
+            run = "layout floating";
+          }
           (tileOn "code1" "^kitty$")
 
           (tileOn "ai" "^Code$")
@@ -401,6 +412,12 @@ in
           # Starship prompt switcher
           "ctrl-alt-shift-v" =
             "exec-and-forget /bin/zsh -c 'source ~/.config/diaball/fns.sh; switch_starship_prompt'";
+
+          # kitty screensaver: asciiquarium / cmatrix / peaclock in one window.
+          # /etc/zshenv puts the nix profile on PATH for the three programs;
+          # the function finds kitty itself (see fns.sh).
+          "ctrl-alt-shift-a" =
+            "exec-and-forget /bin/zsh -c 'source ~/.config/diaball/fns.sh; kitty_screensaver'";
 
           # Media keys. AeroSpace's own volume command replaces the vol_up /
           # vol_down shell functions; its step size is macOS's, not 5.

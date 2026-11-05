@@ -48,6 +48,7 @@
     # that the font and its icon map come from a single pinned derivation.
     "font-sf-mono"
     "ghostty"
+    "kitty"
     "keycastr"
     "homerow"
     "alfred"

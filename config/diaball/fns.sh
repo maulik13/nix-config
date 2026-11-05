@@ -95,6 +95,31 @@ function switch_starship_prompt() {
   echo "Switched to $next Starship prompt"
 }
 
+# Open a new kitty OS window with a single tab: asciiquarium across the top,
+# cmatrix bottom-left and peaclock bottom-right.
+#
+# The session file is written from here so $HOME is expanded by the shell -
+# kitty does not expand ~ or $VARS in launch arguments. kitty is started from
+# this shell rather than via `open`, so the windows inherit the nix PATH.
+#
+# Falls back to the app bundle because the AeroSpace shortcut runs this through
+# a non-interactive zsh, which never gets /opt/homebrew/bin from `brew shellenv`.
+function kitty_screensaver() {
+  local kitty=${commands[kitty]:-/Applications/kitty.app/Contents/MacOS/kitty}
+  local session="${TMPDIR:-/tmp}/kitty-screensaver.kitty-session"
+  cat > "$session" <<EOF
+new_tab screensaver
+layout splits
+launch --title asciiquarium asciiquarium
+launch --location=hsplit --title cmatrix cmatrix
+launch --location=vsplit --title peaclock --env LC_ALL=C peaclock --config-dir $HOME/.config/peaclock
+EOF
+  # --title fixes the OS window title (programs inside can't change it), which
+  # is what the AeroSpace rule in darwin/aerospace.nix matches to float it on
+  # the current workspace instead of sending it to code1 with other kitty windows.
+  "$kitty" --title kitty-screensaver --session "$session" >/dev/null 2>&1 &!
+}
+
 function vol_up() {
   local change="$1"
   m volume --set $(expr $(m volume | sed 's/Vol: \([0-9]*\).*/\1/') + $change)

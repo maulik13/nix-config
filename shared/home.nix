@@ -56,7 +56,8 @@ in
     pkgs.llm-agents.opencode
     pkgs.llm-agents.ccusage
     pkgs.llm-agents.pi
-    inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+    pkgs.llm-agents.herdr-core
+    pkgs.llm-agents.herdr
 
     # Programming
     uv

@@ -15,7 +15,6 @@
     trust.taps = [
       "jotta/cli"
       "anomalyco/tap"
-      "isen-ng/dotnet-sdk-versions"
       "romkatv/powerlevel10k"
     ];
   };

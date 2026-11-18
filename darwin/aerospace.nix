@@ -226,6 +226,7 @@ in
             run = "layout floating";
           }
           (tileOn "code1" "^kitty$")
+          (tileOn "code1" "^Orca$")
 
           (tileOn "ai" "^Code$")
           (tileOn "ai" "^Claude")

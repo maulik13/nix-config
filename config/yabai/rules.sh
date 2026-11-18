@@ -71,6 +71,7 @@ remove_all_rules
 
 # Associate apps with spaces
 add_rule code1 app="^kitty$"
+add_rule code1 app="^Orca$"
 
 add_rule ai app="^Code$"
 add_rule ai app="^Claude"

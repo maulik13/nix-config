@@ -53,7 +53,13 @@ in
     stripe-cli
 
     # AI stuff (from llm-agents.nix)
-    pkgs.llm-agents.opencode
+    # OpenCode v2. llm-agents installs it as `opencode2` so it can sit beside
+    # v1; with v1 gone, also expose it under the usual `opencode` name.
+    (pkgs.symlinkJoin {
+      name = "opencode";
+      paths = [ pkgs.llm-agents.opencode2 ];
+      postBuild = "ln -s $out/bin/opencode2 $out/bin/opencode";
+    })
     pkgs.llm-agents.ccusage
     pkgs.llm-agents.pi
     pkgs.llm-agents.herdr-core

@@ -59,7 +59,6 @@ in
               vimium
               firefox-color
               onepassword-password-manager
-              lastpass-password-manager
               stylus
               refined-github
               react-devtools

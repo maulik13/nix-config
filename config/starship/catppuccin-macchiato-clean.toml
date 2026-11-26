@@ -237,7 +237,7 @@ ignore_timeout = true
 
 [custom.emoji]
 description = "Displays a (pseudo) random emoji for each prompt"
-command = "EMOJIS=(  󱜿     ); EMOJI_INDEX=$(( $RANDOM % 7 + 1 )); EMOJI=${EMOJIS[$EMOJI_INDEX]}; [ $EXIT_CODE -eq 0 ] && echo -e \"\\033[0;32m$EMOJI\\033[0m\" || echo -e \"\\033[0;31m$EMOJI\\033[0m\""
+command = "EMOJIS=(  󱜿     ); EMOJI_INDEX=$(( $RANDOM % 7 + 1 )); EMOJI=${EMOJIS[$EMOJI_INDEX]}; [ \"${EXIT_CODE:-0}\" -eq 0 ] && echo -e \"\\033[0;32m$EMOJI\\033[0m\" || echo -e \"\\033[0;31m$EMOJI\\033[0m\""
 when = "true"
 shell = ["zsh", "--no-rcs"]
 format = "$output"

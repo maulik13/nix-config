@@ -57,7 +57,14 @@ in
         }
         _starship_variant_sync
 
+        # Expose the last exit status to starship custom modules (e.g. custom.emoji),
+        # which run as subprocesses and only see exported variables.
+        function _export_exit_code() {
+          export EXIT_CODE=$?
+        }
+
         # autoload -Uz add-zsh-hook
+        add-zsh-hook precmd _export_exit_code
         add-zsh-hook precmd set_title_precmd
         add-zsh-hook precmd add_newline_btw_prompts
         add-zsh-hook precmd _starship_variant_sync

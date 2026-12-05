@@ -70,6 +70,7 @@ in
     nixfmt
     devbox
     podman
+    process-compose
     nodejs_22
     pnpm
     cargo

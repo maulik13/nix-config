@@ -19,6 +19,7 @@ in
       enable = true;
       sessionVariables = {
         EDITOR = "nvim";
+        WS_PROCESS_COMPOSE = "$HOME/.local/bin/process-compose";
       };
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
